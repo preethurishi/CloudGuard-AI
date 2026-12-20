@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Simulation Lab{% endblock %}
+{% block page_description %}Test cloud failure scenarios and observe how the AI system responds.{% endblock %}
+
+{% block content %}
+
+<div class="welcome-banner">
+    <div>
+        <span class="eyebrow">CLOUD RESILIENCE TESTING</span>
+        <h2>Simulate failures.<br>Test resilience.</h2>
+        <p>Introduce controlled infrastructure problems and evaluate how CloudGuard AI detects potential failures.</p>
+    </div>
+    <div class="banner-graphic">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cloud-symbol">⚙</div>
+        <div class="shield-symbol">AI</div>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Failure Scenarios</h2>
+        <p>Select a scenario to simulate an infrastructure failure condition.</p>
+    </div>
+    <span class="chart-badge">TEST ENVIRONMENT</span>
+</div>
+
+<div class="action-grid">
+
+    <div class="panel action-card">
+        <div class="metric-icon orange">⚡</div>
+        <h3>CPU Spike</h3>
+        <p>Simulate unusually high processor utilization and test CPU-related failure detection.</p>
+        <button class="primary-btn" data-scenario="cpu_spike">Run CPU Test</button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon purple">▤</div>
+        <h3>Memory Spike</h3>
+        <p>Simulate excessive memory consumption and evaluate memory pressure detection.</p>
+        <button class="primary-btn" data-scenario="memory_spike">Run Memory Test</button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon cyan">⇄</div>
+        <h3>Network Congestion</h3>
+        <p>Simulate network congestion and observe its impact on infrastructure performance.</p>
+        <button class="primary-btn" data-scenario="network_congestion">Run Network Test</button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon blue">✕</div>
+        <h3>Virtual Machine Failure</h3>
+        <p>Simulate a virtual machine failure and test the system's response.</p>
+        <button class="primary-btn" data-scenario="vm_failure">Run VM Failure Test</button>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Simulation Feedback</h2>
+        <p>Results and notifications from the selected scenario.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div id="simulationResult">
+        <p>Select a failure scenario above to start testing.</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

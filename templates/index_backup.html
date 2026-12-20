@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudGuard AI | Cloud Reliability Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CloudGuard<span>AI</span></h2>
+                <small>RELIABILITY CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav>
+            <a class="nav-link active" href="#overview" data-page="overview">◫ <span>Overview</span></a>
+            <a class="nav-link" href="#infrastructure" data-page="infrastructure">▣ <span>Infrastructure</span></a>
+            <a class="nav-link" href="#prediction" data-page="prediction">✧ <span>AI Predictions</span></a>
+            <a class="nav-link" href="#prevention" data-page="prevention">⬡ <span>Disaster Prevention</span></a>
+            <a class="nav-link" href="#analytics" data-page="analytics">◷ <span>Analytics</span></a>
+            <a class="nav-link" href="#events" data-page="events">☷ <span>Event Logs</span></a>
+            <a class="nav-link" href="#simulation" data-page="simulation">⚙ <span>Simulation Lab</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <span class="online-dot"></span>
+                <strong>System Operational</strong>
+                <small>CloudGuard monitoring active</small>
+            </div>
+            <div class="profile">
+                <div class="avatar">CG</div>
+                <div><strong>Administrator</strong><small>System Operator</small></div>
+                <span>•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">WORKSPACE / <span>OVERVIEW</span></div>
+                <h1>Cloud Overview</h1>
+                <p>Monitor infrastructure health and predict potential failures.</p>
+            </div>
+            <div class="top-actions">
+                <div class="live-status"><span class="online-dot"></span> LIVE MONITORING</div>
+                <button class="icon-button" id="refreshBtn" title="Refresh">↻</button>
+                <div class="top-avatar">CG</div>
+            </div>
+        </header>
+
+        <section class="page-section active" id="overview"></section>
+            <div class="welcome-banner">
+                <div>
+                    <div class="eyebrow">INTELLIGENT CLOUD PROTECTION</div>
+                    <h2>Your infrastructure.<br>Predictively protected.</h2>
+                    <p>AI-powered monitoring, failure prediction and automated disaster prevention.</p>
+                    <button class="primary-btn" onclick="navigateTo('prediction')">Explore AI predictions →</button>
+                </div>
+                <div class="banner-graphic">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="cloud-symbol">☁</div>
+                    <div class="shield-symbol">✓</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Infrastructure overview</h2><p>Current resource utilization and system health</p></div>
+                <span class="updated" id="lastUpdated">Updating...</span>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-top"><span>CPU UTILIZATION</span><span class="metric-icon blue">▥</span></div>
+                    <h2 id="cpuValue">--%</h2><div class="metric-track"><span id="cpuBar" class="blue-fill"></span></div>
+                    <small>Processor load across cluster</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-top"><span>MEMORY USAGE</span><span class="metric-icon purple">▤</span></div>
+                    <h2 id="ramValue">--%</h2><div class="metric-track"><span id="ramBar" class="purple-fill"></span></div>
+                    <small>Allocated memory capacity</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-top"><span>DISK UTILIZATION</span><span class="metric-icon cyan">▧</span></div>
+                    <h2 id="diskValue">--%</h2><div class="metric-track"><span id="diskBar" class="cyan-fill"></span></div>
+                    <small>Storage capacity consumed</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-top"><span>NETWORK LOAD</span><span class="metric-icon orange">⇄</span></div>
+                    <h2 id="networkValue">-- Mbps</h2><div class="metric-track"><span id="networkBar" class="orange-fill"></span></div>
+                    <small>Current network throughput</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div><h3>Resource performance</h3><p>Infrastructure utilization over time</p></div>
+                        <span class="chart-badge">LIVE DATA</span>
+                    </div>
+                    <div class="chart-container"><canvas id="resourceChart"></canvas></div>
+                </div>
+
+                <div class="panel risk-panel">
+                    <div class="panel-heading"><div><h3>AI risk assessment</h3><p>Predicted infrastructure risk</p></div></div>
+                    <div class="risk-circle" id="riskCircle"><div><strong id="riskValue">--%</strong><small>FAILURE RISK</small></div></div>
+                    <div class="risk-label" id="riskLabel">Awaiting prediction</div>
+                    <p class="risk-description" id="riskDescription">Prediction engine is awaiting monitoring data.</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Virtual machine health</h2><p>Individual resource status across the cluster</p></div>
+                <button class="secondary-btn" onclick="navigateTo('infrastructure')">View infrastructure →</button>
+            </div>
+
+            <div class="panel table-panel">
+                <table>
+                    <thead><tr><th>INSTANCE</th><th>CPU</th><th>MEMORY</th><th>LATENCY</th><th>STATUS</th></tr></thead>
+                    <tbody id="vmTable">
+                        <tr><td colspan="5">Waiting for monitoring data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Recent system activity</h2><p>Latest monitoring and prevention events</p></div>
+                <button class="secondary-btn" onclick="navigateTo('events')">View all logs →</button>
+            </div>
+            <div class="panel activity-panel" id="activityFeed">
+                <div class="empty-state">No system events received yet.</div>
+            </div>
+        </section>
+
+        <section class="page-section hidden" id="infrastructure">
+            <div class="section-heading"><div><h2>Infrastructure management</h2><p>Monitor individual virtual machines.</p></div></div>
+            <div class="panel table-panel"><table><thead><tr><th>INSTANCE</th><th>CPU</th><th>MEMORY</th><th>LATENCY</th><th>STATUS</th></tr></thead><tbody id="infraTable"></tbody></table></div>
+        </section>
+
+        <section class="page-section hidden" id="prediction">
+            <div class="section-heading"><div><h2>AI Failure Prediction</h2><p>Machine-learning-based infrastructure risk assessment.</p></div></div>
+            <div class="panel prediction-panel">
+                <h3>Prediction engine</h3>
+                <p>Analyze current infrastructure metrics to estimate potential failure risk.</p>
+                <button class="primary-btn" id="predictBtn">Run failure prediction</button>
+                <div id="predictionResult" class="result-box">No prediction performed yet.</div>
+            </div>
+        </section>
+
+        <section class="page-section hidden" id="prevention">
+            <div class="section-heading"><div><h2>Disaster Prevention Center</h2><p>Execute and monitor preventive infrastructure actions.</p></div></div>
+            <div class="action-grid">
+                <div class="panel action-card"><h3>Workload Migration</h3><p>Move workloads away from high-risk virtual machines.</p><button class="secondary-btn" data-action="migration">Execute migration</button></div>
+                <div class="panel action-card"><h3>Load Redistribution</h3><p>Distribute workload across available resources.</p><button class="secondary-btn" data-action="redistribution">Redistribute load</button></div>
+                <div class="panel action-card"><h3>Data Replication</h3><p>Create a protected copy of selected data.</p><button class="secondary-btn" data-action="replication">Replicate data</button></div>
+                <div class="panel action-card"><h3>Failover Recovery</h3><p>Restore service through an available backup instance.</p><button class="secondary-btn" data-action="recovery">Initiate recovery</button></div>
+            </div>
+            <div id="actionResult" class="result-box">Preventive action history will appear here.</div>
+        </section>
+
+        <section class="page-section hidden" id="analytics">
+            <div class="section-heading"><div><h2>System Analytics</h2><p>Historical resource performance and model evaluation.</p></div></div>
+            <div class="panel"><div class="chart-container"><canvas id="analyticsChart"></canvas></div></div>
+            <div class="panel analytics-info" id="modelMetrics">Model evaluation metrics will appear after training.</div>
+        </section>
+
+        <section class="page-section hidden" id="events">
+            <div class="section-heading"><div><h2>Event & Recovery Logs</h2><p>Infrastructure incidents and preventive actions.</p></div></div>
+            <div class="panel activity-panel" id="allEvents">No events recorded yet.</div>
+        </section>
+
+        <section class="page-section hidden" id="simulation">
+            <div class="section-heading"><div><h2>Cloud Simulation Lab</h2><p>Test failure scenarios in a controlled environment.</p></div></div>
+            <div class="action-grid">
+                <div class="panel action-card"><h3>CPU Overload</h3><p>Simulate excessive processor utilization.</p><button class="secondary-btn" data-scenario="cpu_spike">Run scenario</button></div>
+                <div class="panel action-card"><h3>Memory Pressure</h3><p>Simulate high memory consumption.</p><button class="secondary-btn" data-scenario="memory_spike">Run scenario</button></div>
+                <div class="panel action-card"><h3>Network Congestion</h3><p>Simulate network traffic congestion.</p><button class="secondary-btn" data-scenario="network_congestion">Run scenario</button></div>
+                <div class="panel action-card"><h3>VM Failure</h3><p>Simulate virtual machine failure.</p><button class="secondary-btn" data-scenario="vm_failure">Run scenario</button></div>
+            </div>
+            <div id="simulationResult" class="result-box">Simulation results will appear here.</div>
+        </section>
+
+        <footer>CloudGuard AI · Predictive Cloud Failure Detection & Disaster Prevention <span>Academic Project Prototype · 2026–27</span></footer>
+    </main>
+</div>
+</body>
+</html>

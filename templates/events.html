@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Event Logs{% endblock %}
+{% block page_description %}Review recorded predictions, alerts and cloud prevention activities.{% endblock %}
+
+{% block content %}
+
+<div class="welcome-banner">
+    <div>
+        <span class="eyebrow">INFRASTRUCTURE ACTIVITY HISTORY</span>
+        <h2>Every event.<br>One central view.</h2>
+        <p>Track system activities, AI predictions and preventive operations through the event history.</p>
+    </div>
+    <div class="banner-graphic">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cloud-symbol">☷</div>
+        <div class="shield-symbol">✓</div>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Recorded Events</h2>
+        <p>Events retrieved from the CloudGuard AI database.</p>
+    </div>
+    <span class="chart-badge">EVENT HISTORY</span>
+</div>
+
+<div class="panel">
+    <div id="eventList">
+        <p>Loading event history...</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}
+

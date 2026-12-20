@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Cloud Analytics{% endblock %}
+{% block page_description %}Analyse infrastructure performance and understand cloud resource behaviour.{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-banner">
+    <div>
+        <span class="eyebrow">INTELLIGENT PERFORMANCE ANALYTICS</span>
+        <h2>Understand your<br>cloud performance.</h2>
+        <p>Explore resource utilization trends and evaluate the behaviour of your cloud infrastructure.</p>
+    </div>
+    <div class="banner-graphic">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cloud-symbol">▥</div>
+        <div class="shield-symbol">↗</div>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Resource Utilization Analysis</h2>
+        <p>Visual representation of infrastructure resource metrics.</p>
+    </div>
+    <span class="chart-badge">ANALYTICS</span>
+</div>
+
+<div class="panel chart-panel">
+    <div class="panel-heading">
+        <div>
+            <h3>Cloud Resource Performance</h3>
+            <p>Resource utilization values returned by the analytics API.</p>
+        </div>
+    </div>
+    <div class="chart-container">
+        <canvas id="analyticsChart"></canvas>
+    </div>
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Model Evaluation</h2>
+        <p>Machine learning evaluation information.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div id="modelMetrics">
+        <p>Analytics information will appear when available.</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

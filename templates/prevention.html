@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Disaster Prevention{% endblock %}
+{% block page_description %}Execute preventive actions to reduce cloud infrastructure failure risks.{% endblock %}
+
+{% block content %}
+
+<div class="welcome-banner">
+    <div>
+        <span class="eyebrow">PROACTIVE INFRASTRUCTURE PROTECTION</span>
+        <h2>Prevent disruption.<br>Maintain reliability.</h2>
+        <p>Choose a preventive operation to protect the simulated cloud environment from potential service failures.</p>
+    </div>
+    <div class="banner-graphic">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cloud-symbol">☁</div>
+        <div class="shield-symbol">✓</div>
+    </div>
+</div><!-- PREVENTION INTELLIGENCE PANEL -->
+<section class="prevention-info panel">
+
+    <div class="prevention-info-icon">🛡️</div>
+
+    <div class="prevention-info-content">
+        <span class="eyebrow">PROACTIVE DEFENCE SYSTEM</span>
+
+        <h3>Intelligent Disaster Prevention</h3>
+
+        <p>
+            CloudGuard AI provides simulated preventive operations
+            to reduce infrastructure pressure, improve availability
+            and support service continuity when potential failures
+            are identified.
+        </p>
+    </div>
+
+    <div class="prevention-engine-tag">
+        <span class="status-dot"></span>
+        DEFENCE ENGINE ACTIVE
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Available Prevention Actions</h2>
+        <p>Select an operation to execute it in the cloud simulation.</p>
+    </div>
+    <span class="chart-badge">PREVENTION ENGINE</span>
+</div>
+
+<div class="action-grid">
+
+    <div class="panel action-card">
+        <div class="metric-icon blue">⇄</div>
+        <h3>Workload Migration</h3>
+        <p>Move workloads from a potentially overloaded virtual machine to another available instance.</p>
+        <button class="primary-btn" data-action="migration">Execute Migration</button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon purple">⚖</div>
+        <h3>Load Redistribution</h3>
+        <p>Redistribute workloads across virtual machines to reduce resource pressure.</p>
+        <button class="primary-btn" data-action="redistribution">Redistribute Load</button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon cyan">▤</div>
+        <h3>Data Replication</h3>
+        <p>Create a simulated data replica to improve data availability during failures.</p>
+        <button class="primary-btn" data-action="replication">Start Replication</button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon orange">↻</div>
+        <h3>System Recovery</h3>
+        <p>Trigger the available recovery operation to restore the simulated infrastructure.</p>
+        <button class="primary-btn" data-action="recovery">Execute Recovery</button>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Operation Feedback</h2>
+        <p>Notifications about completed or failed prevention operations.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div id="actionResult">
+        <p>Select one of the prevention actions above to begin.</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudGuard AI | Reliability Center</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/new-design.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<!-- CINEMATIC FLOATING PARTICLES -->
+<div class="cinematic-particles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="app-shell">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h2>CloudGuard<span> AI</span></h2>
+                <small>RELIABILITY CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/"
+               class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+                <span class="nav-icon">◫</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/monitoring"
+               class="nav-link {% if active_page == 'monitoring' %}active{% endif %}">
+                <span class="nav-icon">▥</span>
+                <span>Live Monitoring</span>
+            </a>
+
+            <a href="/prediction"
+               class="nav-link {% if active_page == 'prediction' %}active{% endif %}">
+                <span class="nav-icon">✧</span>
+                <span>AI Prediction</span>
+            </a>
+
+            <a href="/prevention"
+               class="nav-link {% if active_page == 'prevention' %}active{% endif %}">
+                <span class="nav-icon">⬡</span>
+                <span>Prevention</span>
+            </a>
+
+            <a href="/recovery"
+               class="nav-link {% if active_page == 'recovery' %}active{% endif %}">
+                <span class="nav-icon">↻</span>
+                <span>Recovery Center</span>
+            </a>
+
+            <a href="/analytics"
+               class="nav-link {% if active_page == 'analytics' %}active{% endif %}">
+                <span class="nav-icon">◷</span>
+                <span>Analytics</span>
+            </a>
+
+            <a href="/events"
+               class="nav-link {% if active_page == 'events' %}active{% endif %}">
+                <span class="nav-icon">☷</span>
+                <span>Event Logs</span>
+            </a>
+
+            <a href="/simulation"
+               class="nav-link {% if active_page == 'simulation' %}active{% endif %}">
+                <span class="nav-icon">⚙</span>
+                <span>Simulation Lab</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+                <span class="online-dot"></span>
+                <strong>System Operational</strong>
+                <small>CloudGuard monitoring active</small>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">CG</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Operator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                <div class="breadcrumb">
+                    CLOUDGUARD AI / <span>WORKSPACE</span>
+                </div>
+
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+
+                <p>{% block page_description %}Cloud infrastructure reliability and intelligence center.{% endblock %}</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="live-status">
+                    <span class="online-dot"></span>
+                    LIVE MONITORING
+                </div>
+
+                <div class="top-avatar">CG</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- INDIVIDUAL PAGE CONTENT -->
+        <div class="page-content">
+
+            {% block content %}{% endblock %}
+
+        </div>
+
+
+        <footer>
+            CloudGuard AI · Predictive Cloud Failure Detection
+            <span>Academic Project Prototype · 2026–27</span>
+        </footer>
+
+    </main>
+
+</div>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

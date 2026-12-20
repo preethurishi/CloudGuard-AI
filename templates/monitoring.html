@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Live Monitoring{% endblock %}
+{% block page_description %}Track cloud resource utilization and virtual machine health in real time.{% endblock %}
+
+{% block content %}
+
+<div class="section-heading">
+    <div>
+        <h2>Resource Monitoring</h2>
+        <p>Live metrics collected from the simulated cloud infrastructure.</p>
+    </div>
+    <button class="primary-btn" id="refreshBtn">↻ Refresh Metrics</button>
+</div>
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>CPU UTILIZATION</span>
+            <span class="metric-icon blue">▥</span>
+        </div>
+        <h2 id="cpuValue">--%</h2>
+        <small>Processor utilization</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>MEMORY USAGE</span>
+            <span class="metric-icon purple">▤</span>
+        </div>
+        <h2 id="ramValue">--%</h2>
+        <small>RAM utilization</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>DISK UTILIZATION</span>
+            <span class="metric-icon cyan">▧</span>
+        </div>
+        <h2 id="diskValue">--%</h2>
+        <small>Storage utilization</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>NETWORK LOAD</span>
+            <span class="metric-icon orange">⇄</span>
+        </div>
+        <h2 id="networkValue">--%</h2>
+        <small>Network utilization</small>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Performance Indicators</h2>
+        <p>Additional infrastructure measurements</p>
+    </div>
+    <span class="chart-badge">LIVE METRICS</span>
+</div>
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>RESPONSE LATENCY</span>
+            <span class="metric-icon blue">◷</span>
+        </div>
+        <h2 id="latencyValue">-- ms</h2>
+        <small>System response time</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>ERROR RATE</span>
+            <span class="metric-icon orange">⚠</span>
+        </div>
+        <h2 id="errorRateValue">--%</h2>
+        <small>Observed request errors</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>REQUEST RATE</span>
+            <span class="metric-icon cyan">⇧</span>
+        </div>
+        <h2 id="requestRateValue">--</h2>
+        <small>Incoming requests</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>SYSTEM HEALTH</span>
+            <span class="metric-icon purple">✧</span>
+        </div>
+        <h2 id="systemHealth">Checking...</h2>
+        <small>Overall resource condition</small>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Virtual Machine Status</h2>
+        <p>Current health of monitored cloud instances</p>
+    </div>
+</div>
+
+<div class="panel table-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>INSTANCE</th>
+                <th>CPU USAGE</th>
+                <th>MEMORY USAGE</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody id="vmTable">
+            <tr>
+                <td colspan="4">Waiting for monitoring data...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

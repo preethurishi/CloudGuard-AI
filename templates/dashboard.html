@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Cloud Overview{% endblock %}
+
+{% block page_description %}
+Monitor your cloud infrastructure and system reliability.
+{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-banner">
+    <div>
+        <span class="eyebrow">INTELLIGENT CLOUD PROTECTION</span>
+        <h2>Your infrastructure.<br>Predictively protected.</h2>
+        <p>Monitor cloud resources, identify potential failures and protect your infrastructure with AI-powered intelligence.</p>
+        <a href="/prediction" class="primary-btn">Explore AI Predictions →</a>
+    </div>
+
+    <div class="banner-graphic">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cloud-symbol">☁</div>
+        <div class="shield-symbol">✓</div>
+    </div>
+</section>
+<!-- CLOUD PROTECTION STATUS -->
+<section class="protection-status panel">
+    <div class="protection-status-icon">🛡️</div>
+
+    <div class="protection-status-info">
+        <span class="eyebrow">CLOUDGUARD PROTECTION CENTER</span>
+        <h3>Predictive Protection Active</h3>
+        <p>
+            Cloud resources are being monitored by the CloudGuard AI
+            prediction and prevention engine.
+        </p>
+    </div>
+
+    <div class="protection-status-indicator">
+        <span class="status-dot"></span>
+        <span>MONITORING ENABLED</span>
+    </div>
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Infrastructure Overview</h2>
+        <p>Current cloud resource utilization</p>
+    </div>
+    <span class="updated" id="lastUpdated">Waiting for data...</span>
+</div>
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>CPU UTILIZATION</span>
+            <span class="metric-icon blue">▥</span>
+        </div>
+        <h2 id="cpuValue">--%</h2>
+        <div class="metric-track"><span id="cpuBar" class="blue-fill"></span></div>
+        <small>Processor load across cluster</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>MEMORY USAGE</span>
+            <span class="metric-icon purple">▤</span>
+        </div>
+        <h2 id="ramValue">--%</h2>
+        <div class="metric-track"><span id="ramBar" class="purple-fill"></span></div>
+        <small>Allocated memory capacity</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>DISK UTILIZATION</span>
+            <span class="metric-icon cyan">▧</span>
+        </div>
+        <h2 id="diskValue">--%</h2>
+        <div class="metric-track"><span id="diskBar" class="cyan-fill"></span></div>
+        <small>Storage capacity consumed</small>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-top">
+            <span>NETWORK LOAD</span>
+            <span class="metric-icon orange">⇄</span>
+        </div>
+        <h2 id="networkValue">-- Mbps</h2>
+        <div class="metric-track"><span id="networkBar" class="orange-fill"></span></div>
+        <small>Current network throughput</small>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Resource Performance</h3>
+                <p>Live infrastructure utilization</p>
+            </div>
+            <span class="chart-badge">LIVE DATA</span>
+        </div>
+        <div class="chart-container">
+            <canvas id="resourceChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel risk-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>AI Risk Assessment</h3>
+                <p>Predicted infrastructure risk</p>
+            </div>
+        </div>
+
+        <div class="risk-circle" id="riskCircle">
+            <div>
+                <strong id="riskValue">--%</strong>
+                <small>FAILURE RISK</small>
+            </div>
+        </div>
+
+        <div class="risk-label" id="riskLabel">Awaiting prediction</div>
+        <p class="risk-description" id="riskDescription">
+            Prediction engine is awaiting monitoring data.
+        </p>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Virtual Machine Health</h2>
+        <p>Current status of cloud instances</p>
+    </div>
+    <a href="/monitoring" class="secondary-btn">View Monitoring →</a>
+</div>
+
+<div class="panel table-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>INSTANCE</th>
+                <th>CPU</th>
+                <th>MEMORY</th>
+                <th>LATENCY</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody id="vmTable">
+            <tr><td colspan="5">Waiting for monitoring data...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block page_title %}Recovery Center{% endblock %}
+{% block page_description %}Restore simulated cloud services and maintain infrastructure continuity.{% endblock %}
+
+{% block content %}
+
+<div class="welcome-banner">
+    <div>
+        <span class="eyebrow">BUSINESS CONTINUITY & RESILIENCE</span>
+        <h2>Recover faster.<br>Stay operational.</h2>
+        <p>Use simulated recovery and failover operations to restore cloud services after infrastructure failures.</p>
+    </div>
+    <div class="banner-graphic">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="cloud-symbol">☁</div>
+        <div class="shield-symbol">↻</div>
+    </div>
+</div>
+<!-- RECOVERY INTELLIGENCE PANEL -->
+<section class="recovery-info panel">
+
+    <div class="recovery-info-icon">🛡️</div>
+
+    <div class="recovery-info-content">
+        <span class="eyebrow">BUSINESS CONTINUITY SYSTEM</span>
+
+        <h3>Intelligent Cloud Recovery</h3>
+
+        <p>
+            CloudGuard AI provides simulated recovery and failover
+            operations to restore cloud services, maintain workload
+            availability and support infrastructure continuity
+            after potential failures.
+        </p>
+    </div>
+
+    <div class="recovery-engine-tag">
+        <span class="status-dot"></span>
+        RECOVERY ENGINE READY
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Recovery Operations</h2>
+        <p>Execute a simulated disaster recovery operation.</p>
+    </div>
+    <span class="chart-badge">RECOVERY ENGINE</span>
+</div>
+
+<div class="content-grid">
+
+    <div class="panel action-card">
+        <div class="metric-icon blue">↻</div>
+        <h3>System Recovery</h3>
+        <p>Initiate the recovery process to restore the simulated cloud environment.</p>
+        <button class="primary-btn" id="recoveryBtn" data-action="recovery">
+            Start System Recovery
+        </button>
+    </div>
+
+    <div class="panel action-card">
+        <div class="metric-icon purple">⇄</div>
+        <h3>Failover Recovery</h3>
+        <p>Simulate service continuity by switching workloads to an alternative available instance.</p>
+        <button class="primary-btn" id="failoverBtn" data-action="migration">
+            Initiate Failover
+        </button>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Recovery Status</h2>
+        <p>Feedback from the recovery operation.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div id="recoveryResult">
+        <p>No recovery operation has been initiated yet.</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}
