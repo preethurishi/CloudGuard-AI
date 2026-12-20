@@ -487,28 +487,140 @@ async function executeAction(action) {
 // -------------------------------
 
 async function runSimulation(scenario) {
+    const resultContainer = document.getElementById("simulationResult");
+
+    // Disable buttons while simulation is running
+    const buttons = document.querySelectorAll("[data-scenario]");
+    buttons.forEach(button => button.disabled = true);
+
     try {
-        notify("Running cloud failure simulation...");
+        notify("Running cloud failure simulation...", "info");
+
+        if (resultContainer) {
+            resultContainer.textContent = "Running simulation. Please wait...";
+        }
 
         const result = await apiRequest("/simulate", {
             method: "POST",
             body: JSON.stringify({ scenario })
         });
 
-        notify(result.message, "success");
-
-        await loadMetrics();
-
-        if (result.prediction) {
-            updateText("predictionResult", result.prediction.risk_level);
-            updateText("predictionConfidence", `${result.prediction.confidence}%`);
-            updateText("predictionReason", result.prediction.reason);
+        if (!result.success) {
+            throw new Error(result.message || "Simulation failed.");
         }
 
+        // Update dashboard metrics and resource chart
+        if (result.metrics) {
+            updateMetrics(result.metrics);
+            updateResourceChart(result.metrics);
+        }
+
+        // Display simulation results
+        if (resultContainer) {
+            resultContainer.innerHTML = "";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Simulation Completed";
+
+            const message = document.createElement("p");
+            message.textContent = result.message;
+
+            const scenarioName = document.createElement("p");
+            scenarioName.textContent =
+                "Scenario: " + scenario.replaceAll("_", " ").toUpperCase();
+
+            resultContainer.appendChild(heading);
+            resultContainer.appendChild(message);
+            resultContainer.appendChild(scenarioName);
+
+            if (result.metrics) {
+                const metricsHeading = document.createElement("h4");
+                metricsHeading.textContent = "Simulated Resource Metrics";
+                resultContainer.appendChild(metricsHeading);
+
+                const metricsGrid = document.createElement("div");
+                metricsGrid.className = "action-grid";
+
+                const metricNames = [
+                    ["CPU Usage", "cpu", "%"],
+                    ["Memory Usage", "ram", "%"],
+                    ["Disk Usage", "disk", "%"],
+                    ["Network Usage", "network", "%"],
+                    ["Latency", "latency", " ms"],
+                    ["Error Rate", "error_rate", "%"],
+                    ["Request Rate", "request_rate", ""]
+                ];
+
+                metricNames.forEach(([label, key, unit]) => {
+                    const card = document.createElement("div");
+                    card.className = "panel";
+
+                    const name = document.createElement("p");
+                    name.textContent = label;
+
+                    const value = document.createElement("h3");
+                    value.textContent =
+                        (result.metrics[key] ?? "--") + unit;
+
+                    card.appendChild(name);
+                    card.appendChild(value);
+                    metricsGrid.appendChild(card);
+                });
+
+                resultContainer.appendChild(metricsGrid);
+            }
+
+            // Display AI prediction
+            if (result.prediction) {
+                const predictionHeading = document.createElement("h4");
+                predictionHeading.textContent = "AI Failure Prediction";
+
+                const risk = document.createElement("p");
+                risk.textContent =
+                    "Risk Level: " + result.prediction.risk_level;
+
+                const confidence = document.createElement("p");
+                confidence.textContent =
+                    "Confidence: " + result.prediction.confidence + "%";
+
+                const reason = document.createElement("p");
+                reason.textContent =
+                    "Analysis: " + result.prediction.reason;
+
+                resultContainer.appendChild(predictionHeading);
+                resultContainer.appendChild(risk);
+                resultContainer.appendChild(confidence);
+                resultContainer.appendChild(reason);
+
+                updateText("predictionResult", result.prediction.risk_level);
+                updateText(
+                    "predictionConfidence",
+                    result.prediction.confidence + "%"
+                );
+                updateText("predictionReason", result.prediction.reason);
+            }
+        }
+
+        // Refresh event history
+        await loadEvents();
+
+        notify("Simulation completed successfully!", "success");
+
     } catch (error) {
+        console.error("Simulation error:", error);
+
+        if (resultContainer) {
+            resultContainer.textContent =
+                "Simulation failed: " + error.message;
+        }
+
         notify(error.message, "error");
+
+    } finally {
+        buttons.forEach(button => button.disabled = false);
     }
 }
+
 
 // -------------------------------
 // Analytics
